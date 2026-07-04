@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 function TransactionForm({ categories, onAddTransaction }) {
   const [description, setDescription] = useState("");
@@ -9,7 +9,12 @@ function TransactionForm({ categories, onAddTransaction }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     const numericAmount = Number(amount);
-    if (!description.trim() || !Number.isFinite(numericAmount) || numericAmount <= 0) return;
+    if (
+      !description.trim() ||
+      !Number.isFinite(numericAmount) ||
+      numericAmount <= 0
+    )
+      return;
 
     onAddTransaction({
       description: description.trim(),
@@ -44,9 +49,14 @@ function TransactionForm({ categories, onAddTransaction }) {
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <select value={category} onChange={(event) => setCategory(event.target.value)}>
-          {categories.map(currentCategory => (
-            <option key={currentCategory} value={currentCategory}>{currentCategory}</option>
+        <select
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
+        >
+          {categories.map((currentCategory) => (
+            <option key={currentCategory} value={currentCategory}>
+              {currentCategory}
+            </option>
           ))}
         </select>
         <button type="submit">Add</button>
@@ -55,4 +65,4 @@ function TransactionForm({ categories, onAddTransaction }) {
   );
 }
 
-export default TransactionForm
+export default TransactionForm;

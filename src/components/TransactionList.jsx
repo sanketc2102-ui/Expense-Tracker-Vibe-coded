@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 function TransactionList({ transactions, categories, onDeleteTransaction }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
 
-  const filteredTransactions = transactions.filter(transaction => {
+  const filteredTransactions = transactions.filter((transaction) => {
     const matchesType = filterType === "all" || transaction.type === filterType;
-    const matchesCategory = filterCategory === "all" || transaction.category === filterCategory;
+    const matchesCategory =
+      filterCategory === "all" || transaction.category === filterCategory;
     return matchesType && matchesCategory;
   });
 
@@ -21,15 +22,23 @@ function TransactionList({ transactions, categories, onDeleteTransaction }) {
     <div className="transactions">
       <h2>Transactions</h2>
       <div className="filters">
-        <select value={filterType} onChange={(event) => setFilterType(event.target.value)}>
+        <select
+          value={filterType}
+          onChange={(event) => setFilterType(event.target.value)}
+        >
           <option value="all">All Types</option>
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <select value={filterCategory} onChange={(event) => setFilterCategory(event.target.value)}>
+        <select
+          value={filterCategory}
+          onChange={(event) => setFilterCategory(event.target.value)}
+        >
           <option value="all">All Categories</option>
-          {categories.map(category => (
-            <option key={category} value={category}>{category}</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
           ))}
         </select>
       </div>
@@ -45,12 +54,18 @@ function TransactionList({ transactions, categories, onDeleteTransaction }) {
           </tr>
         </thead>
         <tbody>
-          {filteredTransactions.map(transaction => (
+          {filteredTransactions.map((transaction) => (
             <tr key={transaction.id}>
               <td>{transaction.date}</td>
               <td>{transaction.description}</td>
               <td>{transaction.category}</td>
-              <td className={transaction.type === "income" ? "income-amount" : "expense-amount"}>
+              <td
+                className={
+                  transaction.type === "income"
+                    ? "income-amount"
+                    : "expense-amount"
+                }
+              >
                 {transaction.type === "income" ? "+" : "-"}${transaction.amount}
               </td>
               <td>
@@ -70,4 +85,4 @@ function TransactionList({ transactions, categories, onDeleteTransaction }) {
   );
 }
 
-export default TransactionList
+export default TransactionList;

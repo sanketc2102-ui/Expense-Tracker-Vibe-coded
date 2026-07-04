@@ -3,6 +3,7 @@ import "./App.css";
 import Summary from "./components/Summary.jsx";
 import TransactionForm from "./components/TransactionForm.jsx";
 import TransactionList from "./components/TransactionList.jsx";
+import SpendingChart from "./components/SpendingChart.jsx";
 
 const categories = [
   "food",
@@ -109,6 +110,8 @@ function App() {
       <p className="subtitle">Track your income and expenses</p>
 
       <Summary transactions={transactions} />
+
+      <SpendingChart transactions={transactions} />
 
       <TransactionForm
         categories={categories}
